@@ -1,0 +1,85 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    margin-top:100px;
+    background-color: #212121;
+}
+h1{
+    color:white;
+    
+}           
+.container{
+    position:relative;
+}
+
+.circle{
+    position:relative;
+    height:200px;
+    width:200px;
+    border: 1px solid rgb(243, 238, 238);
+    border-radius:50%;
+    background-color:transparent;
+    box-shadow: 0px 0px 10px 5px rgba(0, 0, 0, 0.9);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+}
+.circle span{
+  color:aliceblue;
+  position:absolute;
+  transform: rotate(calc(30deg*var(--i)));
+  inset:12px;
+  text-align: center;
+}
+.circle span b{
+    transform:rotate(calc(-30deg*var(--i)));
+    display: inline-block;
+    font-size: 15px;
+}
+.circle::before{
+    content:'';
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform: translate(-50%, -50%);
+    width:10px;
+    height:10px;
+    background-color:aliceblue;
+    border-radius:50%;
+}
+.hand{
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+}
+
+.hand i{
+    position:absolute;
+    left:50%;
+    bottom:50%;
+    transform-origin:bottom center;
+    transform:translateX(-50%);
+    background-color:var(--clr);
+    width:4px;
+    height:70px;
+    border-radius:4px;
+}
+
+/* Set sensible lengths so each hand starts exactly at the center
+   (bottom aligned to center via `bottom:50%`) and extends outward */
+.circle .hand:nth-of-type(1) i{ /* hour */
+    height:50px;
+}
+.circle .hand:nth-of-type(2) i{ /* minute */
+    height:65px;
+}
+.circle .hand:nth-of-type(3) i{ /* second */
+    height:80px;
+}
